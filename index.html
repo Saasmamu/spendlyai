@@ -15,31 +15,95 @@
         <header>
             <h1 class="title">Love Calculator</h1>
         </header>
+
+        <!-- Progress Bar and Stepper -->
+        <div id="progress-container">
+            <div id="progress-bar"></div>
+            <div id="stepper">
+                <div class="step active" data-step="1"><span>1</span><p>Names</p></div>
+                <div class="step" data-step="2"><span>2</span><p>Ages</p></div>
+                <div class="step" data-step="3"><span>3</span><p>Colors</p></div>
+                <div class="step" data-step="4"><span>4</span><p>Foods</p></div>
+            </div>
+        </div>
+
         <main>
             <form id="love-form">
-                <div class="input-group">
-                    <label for="name1">Your Name:</label>
-                    <input type="text" id="name1" name="name1" required>
+                <!-- Step 1: Names -->
+                <section id="step-1" class="step-section">
+                    <h2 class="step-title">Enter Your Names</h2>
+                    <div class="input-group">
+                        <label for="name1">Person A's Name:</label>
+                        <input type="text" id="name1" name="name1" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="name2">Person B's Name:</label>
+                        <input type="text" id="name2" name="name2" required>
+                    </div>
+                </section>
+
+                <!-- Step 2: Ages -->
+                <section id="step-2" class="step-section hidden">
+                    <h2 class="step-title">Enter Your Ages</h2>
+                    <div class="input-group">
+                        <label for="age1">Person A's Age:</label>
+                        <input type="number" id="age1" name="age1" required min="1" max="150">
+                    </div>
+                    <div class="input-group">
+                        <label for="age2">Person B's Age:</label>
+                        <input type="number" id="age2" name="age2" required min="1" max="150">
+                    </div>
+                </section>
+
+                <!-- Step 3: Colors -->
+                <section id="step-3" class="step-section hidden">
+                    <h2 class="step-title">Pick Your Favorite Colors</h2>
+                    <div class="input-group color-input-group">
+                        <label for="color1">Person A's Favorite Color:</label>
+                        <input type="color" id="color1" name="color1" value="#ff6b6b">
+                    </div>
+                    <div class="input-group color-input-group">
+                        <label for="color2">Person B's Favorite Color:</label>
+                        <input type="color" id="color2" name="color2" value="#ff9a9e">
+                    </div>
+                </section>
+
+                <!-- Step 4: Foods -->
+                <section id="step-4" class="step-section hidden">
+                    <h2 class="step-title">What are your favorite foods?</h2>
+                    <div class="input-group">
+                        <label for="food1">Person A's Favorite Food:</label>
+                        <input type="text" id="food1" name="food1" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="food2">Person B's Favorite Food:</label>
+                        <input type="text" id="food2" name="food2" required>
+                    </div>
+                </section>
+
+                <!-- Navigation Buttons -->
+                <div class="navigation-buttons">
+                    <button type="button" id="back-btn" class="btn btn-secondary hidden">Back</button>
+                    <button type="button" id="next-btn" class="btn">Next</button>
+                    <button type="submit" id="calculate-btn" class="btn hidden">Calculate Love</button>
                 </div>
-                <div class="input-group">
-                    <label for="name2">Their Name:</label>
-                    <input type="text" id="name2" name="name2" required>
-                </div>
-                <button type="submit" class="btn">Calculate</button>
             </form>
 
             <div id="result-section" class="hidden">
-                <h2 class="title">Your Compatibility</h2>
+                <h2 class="title">Your Compatibility Score</h2>
                 <div class="result-display">
                     <span id="result-percentage">0%</span>
                 </div>
                 <p id="result-message">Calculating...</p>
-                <button id="restart-btn" class="btn">Calculate Again</button>
+                <div id="result-breakdown"></div>
+                <div id="input-summary"></div>
+                <button id="restart-btn" class="btn">Try Again</button>
             </div>
         </main>
         <footer>
             <p class="footer-note">Calculated with ❤️ for fun — don’t take it too seriously!</p>
         </footer>
     </div>
-    <script src="script.js"></script></body>
+    <script src="script.js"></script>
+</body>
 </html>
