@@ -153,6 +153,192 @@ footer {
     }
 }
 
+/* Progress Bar and Stepper */
+#progress-container {
+    width: 100%;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+#stepper {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2; /* Above the progress bar lines */
+}
+
+#progress-bar {
+    position: absolute;
+    top: 20px; /* Vertically center with the circle */
+    left: 0;
+    transform: translateY(-50%);
+    height: 4px;
+    background-color: var(--primary-color);
+    width: 0%; /* Initially 0, will be updated with JS */
+    z-index: 1;
+    transition: width 0.4s ease;
+}
+
+#stepper::before {
+    content: '';
+    position: absolute;
+    top: 20px; /* Vertically center with the circle */
+    left: 0;
+    transform: translateY(-50%);
+    height: 4px;
+    width: 100%;
+    background-color: #e0e0e0;
+    z-index: 0;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #ccc;
+    cursor: not-allowed;
+    background-color: white; /* To appear above the line */
+    padding: 0 5px;
+}
+
+.step span {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    border: 3px solid #ccc;
+    font-weight: bold;
+    transition: all 0.4s ease;
+    font-family: var(--font-body);
+}
+
+.step p {
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.step.active span, .step.completed span {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.step.active p, .step.completed p {
+    color: var(--dark-color);
+}
+
+.step.completed {
+    cursor: pointer;
+}
+
+/* Step Sections */
+.step-section {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-title {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Color Input Styling */
+.color-input-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.color-input-group label {
+    flex-basis: 70%;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: transparent;
+}
+input[type="color"]::-webkit-color-swatch {
+    border-radius: 8px;
+    border: 2px solid #ccc;
+}
+input[type="color"]::-moz-color-swatch {
+    border-radius: 8px;
+    border: 2px solid #ccc;
+}
+
+
+/* Navigation Buttons */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.btn-secondary {
+    background-color: #ccc;
+}
+
+.btn-secondary:hover {
+    background-color: #999;
+}
+
+/* Result Breakdown and Summary */
+#result-breakdown, #input-summary {
+    text-align: left;
+    margin: 1.5rem auto;
+    padding: 1rem;
+    background-color: #fdf6f6;
+    border: 1px solid #ffdde0;
+    border-radius: 8px;
+    max-width: 400px;
+}
+
+#result-breakdown h3, #input-summary h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-top: 0;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+#result-breakdown p, #input-summary p {
+    margin: 0.5rem 0;
+    font-weight: 600;
+}
+#result-breakdown p span, #input-summary p span {
+    font-weight: 400;
+    padding-left: 8px;
+}
+
+/* Pulse animation for result */
+.result-display.pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
 /* Responsive adjustments */
 @media (max-width: 600px) {
     .container {
@@ -163,5 +349,23 @@ footer {
     }
     h2 {
         font-size: 1.8rem;
+    }
+    .step p {
+        display: none; /* Hide text on mobile for cleaner look */
+    }
+    .step span {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+    }
+    #progress-bar, #stepper::before {
+        top: 17.5px;
+    }
+    .color-input-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    input[type="color"] {
+        margin-top: 0.5rem;
     }
 }
